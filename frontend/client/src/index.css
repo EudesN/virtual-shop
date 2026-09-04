@@ -1,0 +1,335 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════
+   DESIGN SYSTEM — CSS Custom Properties
+   Warm Editorial Luxury / Aurelune Aesthetic
+   ═══════════════════════════════════════════════ */
+
+:root {
+  /* Core Palette */
+  --midnight: #1A1412;
+  --midnight-warm: #241E1C;
+  --midnight-soft: #2C2523;
+  --walnut: #4A413C;
+  --walnut-light: #5D524C;
+  
+  --amber: #BB6C43;
+  --amber-light: #C8906D;
+  --amber-hover: #A55B34;
+  --amber-glow: #D4845A;
+  
+  --gold: #C9A96E;
+  --gold-light: #DCC48F;
+  --gold-dark: #A8873F;
+  
+  --terracotta: #BC6C50;
+  --terracotta-dark: #5A2F25;
+  --terracotta-soft: #DDAD9C;
+  
+  --sand: #CCB499;
+  --sand-light: #E5D8CA;
+  --sand-taupe: #997E67;
+  --sand-stone: #CCBEB1;
+  
+  --cream: #F7F3EE;
+  --cream-warm: #F3EFEA;
+  --cream-dark: #EAE5DF;
+  
+  --teal: #304C53;
+  --teal-light: #AFE0E7;
+  
+  /* Typography Scale */
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Bricolage Grotesque', sans-serif;
+  --font-serif: 'Cormorant', serif;
+  
+  /* Timing Functions */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  
+  /* Spacing rhythm */
+  --section-gap: clamp(3rem, 6vw, 5rem);
+}
+
+/* ═══════════════════════════════════════════════
+   BASE RESET & TYPOGRAPHY
+   ═══════════════════════════════════════════════ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--midnight);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  overflow-x: hidden;
+}
+
+/* Editorial display font class */
+.font-editorial,
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+/* Serif accent font (Cormorant) */
+.font-serif-accent {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
+/* ═══════════════════════════════════════════════
+   LAYOUT
+   ═══════════════════════════════════════════════ */
+
+.container {
+  width: 95%;
+  max-width: 1440px;
+  margin: auto;
+}
+
+/* ═══════════════════════════════════════════════
+   SCROLLBAR HIDE
+   ═══════════════════════════════════════════════ */
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ═══════════════════════════════════════════════
+   SWIPER PAGINATION — Warm Tones
+   ═══════════════════════════════════════════════ */
+
+.swiper-pagination-bullet {
+  background: var(--sand-stone) !important;
+  opacity: 0.5 !important;
+  transition: all 0.4s var(--ease-out-expo) !important;
+  width: 8px !important;
+  height: 8px !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: var(--gold) !important;
+  width: 32px !important;
+  border-radius: 9999px !important;
+  opacity: 1 !important;
+}
+
+/* ═══════════════════════════════════════════════
+   FOCUS STATES
+   ═══════════════════════════════════════════════ */
+
+button:focus {
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ═══════════════════════════════════════════════
+   GLASSMORPHIC PANELS — Warm Edition
+   ═══════════════════════════════════════════════ */
+
+.glass-panel {
+  background: rgba(247, 243, 238, 0.78);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  border: 1px solid rgba(234, 229, 223, 0.6);
+}
+
+.glass-dark {
+  background: rgba(26, 20, 18, 0.82);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  border: 1px solid rgba(201, 169, 110, 0.08);
+}
+
+.glass-warm {
+  background: rgba(204, 180, 153, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 169, 110, 0.15);
+}
+
+/* ═══════════════════════════════════════════════
+   EDITORIAL GRAIN TEXTURE
+   Fine-print editorial quality overlay
+   ═══════════════════════════════════════════════ */
+
+.editorial-grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.editorial-grain > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ═══════════════════════════════════════════════
+   SHIMMER GOLD — Luxury badge effect
+   ═══════════════════════════════════════════════ */
+
+.shimmer-gold {
+  background: linear-gradient(
+    110deg,
+    var(--amber) 0%,
+    var(--gold-light) 45%,
+    var(--amber) 55%,
+    var(--gold) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmerGold 3.5s linear infinite;
+}
+
+@keyframes shimmerGold {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ═══════════════════════════════════════════════
+   STAGGERED REVEAL ANIMATION DELAYS
+   Use with animate-fade-in-up etc.
+   ═══════════════════════════════════════════════ */
+
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.12s; }
+.stagger-3 { animation-delay: 0.2s; }
+.stagger-4 { animation-delay: 0.28s; }
+.stagger-5 { animation-delay: 0.36s; }
+.stagger-6 { animation-delay: 0.44s; }
+.stagger-7 { animation-delay: 0.52s; }
+.stagger-8 { animation-delay: 0.6s; }
+
+
+/* ═══════════════════════════════════════════════
+   DECORATIVE ELEMENTS
+   ═══════════════════════════════════════════════ */
+
+/* Thin gold decorative line */
+.gold-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold) 30%, var(--gold) 70%, transparent 100%);
+  opacity: 0.3;
+}
+
+/* Editorial dot separator */
+.dot-separator::before {
+  content: '·';
+  margin: 0 0.5em;
+  color: var(--sand-taupe);
+}
+
+/* ═══════════════════════════════════════════════
+   HOVER INTERACTIONS
+   ═══════════════════════════════════════════════ */
+
+/* Card hover lift effect */
+.hover-lift {
+  transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px -6px rgba(26, 20, 18, 0.12), 0 4px 12px -4px rgba(187, 108, 67, 0.08);
+}
+
+/* Image zoom on hover */
+.img-zoom {
+  overflow: hidden;
+}
+
+.img-zoom img {
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+.img-zoom:hover img {
+  transform: scale(1.06);
+}
+
+/* Underline grow from center on hover */
+.underline-grow {
+  position: relative;
+}
+
+.underline-grow::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 1.5px;
+  background: var(--gold);
+  transition: width 0.4s var(--ease-out-expo), left 0.4s var(--ease-out-expo);
+}
+
+.underline-grow:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+/* ═══════════════════════════════════════════════
+   WARM BACKGROUNDS — Section atmospheres
+   ═══════════════════════════════════════════════ */
+
+.bg-warm-radial {
+  background: 
+    radial-gradient(ellipse at 20% 30%, rgba(201, 169, 110, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(187, 108, 67, 0.04) 0%, transparent 50%),
+    var(--cream);
+}
+
+.bg-dark-atmospheric {
+  background: 
+    radial-gradient(ellipse at 30% 20%, rgba(201, 169, 110, 0.08) 0%, transparent 40%),
+    radial-gradient(ellipse at 70% 80%, rgba(187, 108, 67, 0.06) 0%, transparent 40%),
+    linear-gradient(180deg, #1A1412 0%, #241E1C 100%);
+}
+
+/* ═══════════════════════════════════════════════
+   CUSTOM SELECTION COLOR
+   ═══════════════════════════════════════════════ */
+
+::selection {
+  background: rgba(201, 169, 110, 0.25);
+  color: var(--midnight);
+}
+
+/* ═══════════════════════════════════════════════
+   SMOOTH SCROLL
+   ═══════════════════════════════════════════════ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

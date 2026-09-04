@@ -20,7 +20,7 @@ const initialCartItems = [
   {
     id: 2,
     name: 'Camiseta Algodão Egípcio Minimalista',
-    brand: 'Studio Minimal',
+    brand: 'Aesthete Minimal',
     color: 'Areia Sand',
     size: 'M',
     price: 149.90,
@@ -49,7 +49,7 @@ const initialCartItems = [
 
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState(initialCartItems);
-  const [appliedCoupon, setAppliedCoupon] = useState(null); // { code: 'AURELUNE10', discountPercent: 10 }
+  const [appliedCoupon, setAppliedCoupon] = useState(null); // { code: 'VELLURA10', discountPercent: 10 }
   const [shippingFee, setShippingFee] = useState(0); // 0 = Frete Grátis
 
   // Add item or increment quantity if duplicate
@@ -126,7 +126,7 @@ export const CartProvider = ({ children }) => {
   // Apply Coupon code
   const applyCoupon = (code) => {
     const cleanCode = code.trim().toUpperCase();
-    if (cleanCode === 'CLOTHES10' || cleanCode === 'AURELUNE10' || cleanCode === 'BEMVINDO10') {
+    if (cleanCode === 'CLOTHES10' || cleanCode === 'VELLURA10' || cleanCode === 'BEMVINDO10') {
       setAppliedCoupon({ code: cleanCode, discountPercent: 10 });
       return { success: true, message: 'Cupom de 10% OFF aplicado com sucesso!' };
     }

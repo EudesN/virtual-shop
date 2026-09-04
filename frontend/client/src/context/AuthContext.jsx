@@ -6,7 +6,7 @@ const initialUserData = {
   id: 'usr_89214',
   name: 'Maria Clara Vasconcellos',
   firstName: 'Maria Clara',
-  email: 'maria.clara@aurelune.com',
+  email: 'maria.clara@vellura.com',
   phone: '(11) 98765-4321',
   cpf: '123.456.789-00',
   birthDate: '1994-06-18',
@@ -73,7 +73,7 @@ const initialCards = [
 const initialCoupons = [
   {
     id: 'c1',
-    code: 'AURELUNE10',
+    code: 'VELLURA10',
     discountPercent: 10,
     title: '10% OFF em toda a coleção Atelier',
     minOrderValue: 200,

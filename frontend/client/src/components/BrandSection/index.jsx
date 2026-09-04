@@ -14,7 +14,7 @@ const brands = [
   },
   {
     id: 2,
-    name: 'Studio Minimal',
+    name: 'Aesthete Minimal',
     tagline: 'Pure Cotton & Linen Essentials',
     category: 'Algodão Nobre & Linho',
     discount: "Drop '26",

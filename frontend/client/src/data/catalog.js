@@ -46,7 +46,7 @@ export const catalogDatabase = [
   {
     id: 2,
     name: 'Camiseta Algodão Egípcio Minimalista',
-    brand: 'Studio Minimal • Linha Essentials',
+    brand: 'Aesthete Minimal • Linha Essentials',
     rating: 4.8,
     reviewsCount: 312,
     reviews: 312,
@@ -267,7 +267,7 @@ export const catalogDatabase = [
   {
     id: 8,
     name: 'Suéter Cashmere Ivory Relaxed',
-    brand: 'Studio Knitwear • Cashmere Co.',
+    brand: 'Laine & Co. • Cashmere Co.',
     rating: 5.0,
     reviewsCount: 98,
     reviews: 98,

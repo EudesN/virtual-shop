@@ -18,4 +18,9 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  {
+    // Contexts e componentes que também exportam hooks/utilitários.
+    files: ['src/context/**/*.jsx', 'src/components/**/*.jsx', 'src/pages/auth/*.jsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
 ])

@@ -5,6 +5,7 @@ import lombok.AccessLevel;
 import lombok.Data;
 import lombok.Setter;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -20,15 +21,13 @@ public class Person {
     private String name;
     private String cpf;
     private String email;
+    private String phone;
+    private LocalDate birthDate;
     private String password;
     private String recoveryCode; // code for recovery password. Improve code verification with SecureRandom
     private LocalDateTime dateRecoveryCode;
-    private String address;
-    private String cep;
-
-    @ManyToOne
-    @JoinColumn(name = "idCity")
-    private City city;
+    private String avatarUrl;
+    private Integer points = 0;
 
     @OneToMany(mappedBy = "person", orphanRemoval = true, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @Setter(value = AccessLevel.NONE) // disable lombok's setter

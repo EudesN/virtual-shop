@@ -2,7 +2,7 @@ package com.dev.backend.controller;
 
 import com.dev.backend.entity.ProductImages;
 import com.dev.backend.service.ProductImagesService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -10,11 +10,11 @@ import org.springframework.web.multipart.MultipartFile;
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api/productImages")
 public class ProductImagesController {
 
-    @Autowired
-    private ProductImagesService productImagesService;
+    private final ProductImagesService productImagesService;
 
     @GetMapping("/")
     public List<ProductImages> findAll(){

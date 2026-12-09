@@ -2,7 +2,7 @@ package com.dev.backend.service;
 
 import com.dev.backend.entity.Person;
 import com.dev.backend.repository.PersonRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.security.SecureRandom;
@@ -10,16 +10,14 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 
 @Service
+@RequiredArgsConstructor
 public class PersonManagementService {
 
     private final SecureRandom random = new SecureRandom();
 
-    @Autowired
-    private PersonRepository personRepository;
+    private final PersonRepository personRepository;
 
-
-    @Autowired
-    private EmailService emailService;
+    private final EmailService emailService;
 
     public String requestCode(String email){
         Person person = personRepository.findByEmail(email);

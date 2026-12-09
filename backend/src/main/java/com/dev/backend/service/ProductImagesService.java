@@ -4,7 +4,7 @@ import com.dev.backend.entity.Product;
 import com.dev.backend.entity.ProductImages;
 import com.dev.backend.repository.ProductImagesRepository;
 import com.dev.backend.repository.ProductRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -13,17 +13,15 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class ProductImagesService {
 
-    @Autowired
-    private ProductImagesRepository productImagesRepository;
+    private final ProductImagesRepository productImagesRepository;
 
-    @Autowired
-    private ProductRepository productRepository;
+    private final ProductRepository productRepository;
 
     @Value("${upload.directory}")
     private String uploadDirectory;

@@ -3,7 +3,7 @@ package com.dev.backend.service;
 import com.dev.backend.dto.PersonCustomerRequestDTO;
 import com.dev.backend.entity.Person;
 import com.dev.backend.repository.PersonCustomerRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -11,16 +11,15 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Service
+@RequiredArgsConstructor
 public class PersonCustomerService {
 
-    @Autowired
-    private PersonCustomerRepository personCustomerRepository;
 
-    @Autowired
-    private PermissionPersonService permissionPersonService;
+    private final PersonCustomerRepository personCustomerRepository;
 
-    @Autowired
-    private EmailService emailService;
+    private final PermissionPersonService permissionPersonService;
+
+    private final EmailService emailService;
 
     //create
     public Person register(PersonCustomerRequestDTO entity){

@@ -2,18 +2,19 @@ package com.dev.backend.controller;
 
 import com.dev.backend.entity.Category;
 import com.dev.backend.service.CategoryService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api/category")
 public class CategoryController {
 
-    @Autowired
-    CategoryService categoryService;
+
+    private final CategoryService categoryService;
 
     @GetMapping("/")
     public List<Category> findAll(){

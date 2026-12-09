@@ -4,7 +4,6 @@ import com.dev.backend.entity.City;
 import com.dev.backend.entity.Person;
 import lombok.Data;
 import org.springframework.beans.BeanUtils;
-import org.springframework.context.annotation.Bean;
 
 @Data
 public class PersonCustomerRequestDTO {

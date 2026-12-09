@@ -2,17 +2,17 @@ package com.dev.backend.service;
 
 import com.dev.backend.entity.City;
 import com.dev.backend.repository.CityRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class CityService {
 
-    @Autowired
-    private CityRepository cityRepository;
+
+    private final CityRepository cityRepository;
 
     public List<City> findAll(){
         return cityRepository.findAll();

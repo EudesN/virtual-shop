@@ -2,18 +2,18 @@ package com.dev.backend.controller;
 
 import com.dev.backend.entity.Person;
 import com.dev.backend.service.PersonService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("api/person")
+@RequiredArgsConstructor
+@RequestMapping("/api/person")
 public class PersonController {
 
-    @Autowired
-    private PersonService personService;
+    private final PersonService personService;
 
     @GetMapping("/")
     public List<Person> findAll(){

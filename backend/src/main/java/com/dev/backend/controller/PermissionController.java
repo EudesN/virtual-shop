@@ -2,17 +2,18 @@ package com.dev.backend.controller;
 
 import com.dev.backend.entity.Permission;
 import com.dev.backend.service.PermissionService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api/permission")
 public class PermissionController {
-    @Autowired
-    private PermissionService permissionService;
+
+    private final PermissionService permissionService;
 
     @GetMapping("/")
     public List<Permission> findAll(){

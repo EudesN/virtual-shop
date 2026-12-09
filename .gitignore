@@ -4,6 +4,13 @@
 
 *.log
 
+# Arquivos temporários de editores e do sistema
+*.kate-swp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
 #Frontend
 frontend/node_modules/
 frontend/dist/
@@ -15,3 +22,11 @@ backend/target/
 
 .env
 .env.*
+!.env.example
+
+# Ferramentas locais (não fazem parte do projeto)
+.claude/
+.superdesign/
+CLAUDE.md
+AGENTS.md
+.cursor/

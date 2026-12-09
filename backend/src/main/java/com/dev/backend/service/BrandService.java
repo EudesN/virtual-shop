@@ -2,17 +2,17 @@ package com.dev.backend.service;
 
 import com.dev.backend.entity.Brand;
 import com.dev.backend.repository.BrandRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class BrandService {
 
-    @Autowired
-    BrandRepository brandRepository;
+
+    private final BrandRepository brandRepository;
 
     public List<Brand> findAll(){
         return brandRepository.findAll();

@@ -2,17 +2,17 @@ package com.dev.backend.service;
 
 import com.dev.backend.entity.Permission;
 import com.dev.backend.repository.PermissionRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class PermissionService {
 
-    @Autowired
-    PermissionRepository permissionRepository;
+
+    private final PermissionRepository permissionRepository;
 
     public List<Permission> findAll(){
         return permissionRepository.findAll();

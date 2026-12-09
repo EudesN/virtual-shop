@@ -2,17 +2,16 @@ package com.dev.backend.service;
 
 import com.dev.backend.entity.State;
 import com.dev.backend.repository.StateRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class StateService {
 
-    @Autowired
-    private StateRepository stateRepository;
+    private final StateRepository stateRepository;
 
 
     public List<State> findAll(){

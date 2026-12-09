@@ -5,20 +5,19 @@ import com.dev.backend.entity.PermissionPerson;
 import com.dev.backend.entity.Person;
 import com.dev.backend.repository.PermissionPersonRepository;
 import com.dev.backend.repository.PermissionRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class PermissionPersonService {
 
-    @Autowired
-    PermissionPersonRepository permissionPersonRepository;
+    private final PermissionPersonRepository permissionPersonRepository;
 
-    @Autowired
-    private PermissionRepository permissionRepository;
+    private final PermissionRepository permissionRepository;
 
     public void linkPersonPermissionCustomer(Person person){
         List<Permission> permissionList = permissionRepository.findByName("customer");

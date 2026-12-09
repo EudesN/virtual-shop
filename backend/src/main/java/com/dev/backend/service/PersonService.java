@@ -2,17 +2,17 @@ package com.dev.backend.service;
 
 import com.dev.backend.entity.Person;
 import com.dev.backend.repository.PersonRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class PersonService {
 
-    @Autowired
-    private PersonRepository personRepository;
+
+    private final PersonRepository personRepository;
 
     public List<Person> findAll(){
         return personRepository.findAll();

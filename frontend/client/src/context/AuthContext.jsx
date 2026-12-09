@@ -97,7 +97,7 @@ export function AuthProvider({ children }) {
         setApiUser(me);
         return me;
       } catch (err) {
-        throw new Error(err.status === 401 ? 'E-mail ou senha incorretos.' : err.message);
+        throw new Error(err.status === 401 ? 'E-mail ou senha incorretos.' : err.message, { cause: err });
       }
     }
     const found = findByEmail(email);

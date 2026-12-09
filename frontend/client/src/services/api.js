@@ -17,7 +17,7 @@
  *   POST /api/person-management/password-change  -> troca senha com o código
  *   POST|PUT|DELETE /api/product|category|brand/ -> painel administrativo
  *
- * Endpoints que AINDA NÃO existem no backend (ver docs/DOCUMENTACAO.md, seção 7).
+ * Endpoints que AINDA NÃO existem no backend.
  * Estão prontos aqui para você implementar no Spring e só ligar:
  *   POST /api/auth/login            -> { token }
  *   GET  /api/me                    -> usuário logado
@@ -25,7 +25,7 @@
  *   GET  /api/me/orders , POST /api/orders
  */
 
-import { API_ENABLED, API_URL, request } from './http';
+import { API_URL, request } from './http';
 
 export { API_ENABLED, API_URL, AUTH_API_ENABLED } from './http';
 

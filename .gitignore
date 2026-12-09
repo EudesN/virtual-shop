@@ -30,3 +30,5 @@ backend/target/
 CLAUDE.md
 AGENTS.md
 .cursor/
+backend/target/
+backend/uploads/

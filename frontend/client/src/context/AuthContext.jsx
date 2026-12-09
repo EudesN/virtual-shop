@@ -1,242 +1,213 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import usePersistentState from '../lib/usePersistentState';
+import { API_ENABLED, AUTH_API_ENABLED, authApi, customerApi } from '../services/api';
+import { tokenStorage } from '../services/http';
 
-const AuthContext = createContext();
+/*
+ * Dois modos de autenticação:
+ *
+ * 1. SIMULADO (padrão): usuários no localStorage, só para demonstração.
+ *    Em produção a senha é validada e guardada (BCrypt) no backend.
+ *
+ * 2. JWT (VITE_API_AUTH=true): login em POST /api/auth/login, o token fica em
+ *    tokenStorage e o usuário vem de GET /api/me. Ative quando terminar a
+ *    Fase 2 do roteiro no backend. Perfil, endereços e senha ainda usam o modo
+ *    simulado: troque cada função pelo authApi/addressApi conforme for criando
+ *    os endpoints.
+ */
 
-const initialUserData = {
-  id: 'usr_89214',
-  name: 'Maria Clara Vasconcellos',
-  firstName: 'Maria Clara',
-  email: 'maria.clara@vellura.com',
-  phone: '(11) 98765-4321',
-  cpf: '123.456.789-00',
-  birthDate: '1994-06-18',
-  avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
-  walletBalance: 450.00,
-  cashbackBalance: 68.50,
-  memberTier: 'Membro VIP Atelier',
-  memberPoints: 1840,
-  joinedDate: 'Fevereiro de 2024'
+const AuthContext = createContext(null);
+
+const seedUsers = [
+  {
+    id: 1,
+    name: 'Cliente Demo',
+    email: 'cliente@clothes.com',
+    password: 'cliente123',
+    cpf: '529.982.247-25',
+    phone: '(86) 99999-1234',
+    birthDate: '1998-04-12',
+    permissions: ['customer'],
+    points: 120,
+    createdAt: '2026-01-10T12:00:00.000Z',
+    addresses: [
+      {
+        id: 1,
+        tag: 'Casa',
+        fullName: 'Cliente Demo',
+        phone: '(86) 99999-1234',
+        cep: '64049-550',
+        street: 'Avenida Universitária',
+        number: '1310',
+        complement: 'Bloco B',
+        neighborhood: 'Ininga',
+        city: 'Teresina',
+        state: 'PI',
+        isDefault: true,
+      },
+    ],
+  },
+  {
+    id: 2,
+    name: 'Administrador',
+    email: 'admin@clothes.com',
+    password: 'admin123',
+    cpf: '',
+    phone: '',
+    permissions: ['admin', 'customer'],
+    points: 0,
+    createdAt: '2026-01-01T12:00:00.000Z',
+    addresses: [],
+  },
+];
+
+const strip = (u) => {
+  if (!u) return null;
+  // eslint-disable-next-line no-unused-vars
+  const { password, recoveryCode, recoveryCodeDate, ...safe } = u;
+  return safe;
 };
 
-const initialAddresses = [
-  {
-    id: 1,
-    tag: 'Casa (Principal)',
-    fullName: 'Maria Clara Vasconcellos',
-    cpf: '123.456.789-00',
-    phone: '(11) 98765-4321',
-    cep: '01423-001',
-    street: 'Alameda Gabriel Monteiro da Silva',
-    number: '1420',
-    complement: 'Apto 121 - Bloco B',
-    neighborhood: 'Jardins',
-    city: 'São Paulo',
-    state: 'SP',
-    isDefault: true
-  },
-  {
-    id: 2,
-    tag: 'Escritório & Studio',
-    fullName: 'Maria Clara Vasconcellos',
-    cpf: '123.456.789-00',
-    phone: '(11) 98765-4321',
-    cep: '04538-133',
-    street: 'Avenida Brigadeiro Faria Lima',
-    number: '3477',
-    complement: 'Conjunto 1402',
-    neighborhood: 'Itaim Bibi',
-    city: 'São Paulo',
-    state: 'SP',
-    isDefault: false
-  }
-];
+export function AuthProvider({ children }) {
+  const [users, setUsers] = usePersistentState('users:v1', seedUsers);
+  const [sessionId, setSessionId] = usePersistentState('session:v1', null);
 
-const initialCards = [
-  {
-    id: 1,
-    holderName: 'MARIA C VASCONCELLOS',
-    last4: '4892',
-    brand: 'Mastercard Black',
-    expiry: '08/29',
-    isDefault: true
-  },
-  {
-    id: 2,
-    holderName: 'MARIA C VASCONCELLOS',
-    last4: '1034',
-    brand: 'Visa Infinite',
-    expiry: '11/30',
-    isDefault: false
-  }
-];
+  const [apiUser, setApiUser] = useState(null);
 
-const initialCoupons = [
-  {
-    id: 'c1',
-    code: 'VELLURA10',
-    discountPercent: 10,
-    title: '10% OFF em toda a coleção Atelier',
-    minOrderValue: 200,
-    expiresIn: 'Válido até 31/12/2026',
-    type: 'Geral'
-  },
-  {
-    id: 'c2',
-    code: 'VIP20',
-    discountPercent: 20,
-    title: '20% OFF Exclusivo Membro VIP',
-    minOrderValue: 500,
-    expiresIn: 'Válido por mais 15 dias',
-    type: 'VIP'
-  },
-  {
-    id: 'c3',
-    code: 'FRETEGRATIS',
-    discountPercent: 0,
-    title: 'Frete Cortesia para todo o Brasil',
-    minOrderValue: 150,
-    expiresIn: 'Válido até o fim do mês',
-    type: 'Frete'
-  }
-];
+  // Modo JWT: se já existe um token salvo, busca quem é o usuário ao abrir a página.
+  useEffect(() => {
+    if (!AUTH_API_ENABLED || !tokenStorage.get()) return;
+    authApi
+      .me()
+      .then(setApiUser)
+      .catch(() => tokenStorage.set(null));
+  }, []);
 
-const initialOrders = [
-  {
-    id: '#AUR-2026-8941',
-    date: '28 de Agosto, 2026',
-    status: 'Em Transporte',
-    statusColor: 'text-amber-700 bg-amber-50 border-amber-200',
-    total: 850.00,
-    itemsCount: 2,
-    trackingCode: 'BR984712034SP',
-    items: [
-      {
-        name: 'Trench Coat Oversized Sand',
-        color: 'Sand',
-        size: 'M',
-        price: 850.00,
-        image: 'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=300&q=80'
+  const localUser = useMemo(() => strip(users.find((u) => u.id === sessionId)), [users, sessionId]);
+  const user = AUTH_API_ENABLED ? apiUser : localUser;
+  const findByEmail = (email) => users.find((u) => u.email.toLowerCase() === email.trim().toLowerCase());
+  const patchUser = (id, fn) => setUsers((list) => list.map((u) => (u.id === id ? { ...u, ...fn(u) } : u)));
+
+  const login = async (email, password) => {
+    if (AUTH_API_ENABLED) {
+      try {
+        const { token } = await authApi.login(email, password);
+        tokenStorage.set(token);
+        const me = await authApi.me();
+        setApiUser(me);
+        return me;
+      } catch (err) {
+        throw new Error(err.status === 401 ? 'E-mail ou senha incorretos.' : err.message);
       }
-    ]
-  },
-  {
-    id: '#AUR-2026-7210',
-    date: '14 de Julho, 2026',
-    status: 'Entregue',
-    statusColor: 'text-emerald-700 bg-emerald-50 border-emerald-200',
-    total: 620.00,
-    itemsCount: 1,
-    trackingCode: 'BR712903841SP',
-    items: [
-      {
-        name: 'Vestido Midi Linho Natural & Seda',
-        color: 'Off-White',
-        size: 'P',
-        price: 620.00,
-        image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=300&q=80'
-      }
-    ]
-  }
-];
-
-export const AuthProvider = ({ children }) => {
-  const [isLoggedIn, setIsLoggedIn] = useState(true);
-  const [currentUser, setCurrentUser] = useState(initialUserData);
-  const [addresses, setAddresses] = useState(initialAddresses);
-  const [cards, setCards] = useState(initialCards);
-  const [coupons, setCoupons] = useState(initialCoupons);
-  const [orders, setOrders] = useState(initialOrders);
-
-  const login = (userData) => {
-    setIsLoggedIn(true);
-    if (userData) {
-      setCurrentUser(prev => ({ ...prev, ...userData }));
     }
+    const found = findByEmail(email);
+    if (!found || found.password !== password) throw new Error('E-mail ou senha incorretos.');
+    setSessionId(found.id);
+    return strip(found);
+  };
+
+  const register = async ({ name, email, cpf, phone, password }) => {
+    if (findByEmail(email)) throw new Error('Já existe uma conta com este e-mail.');
+    if (users.some((u) => u.cpf && u.cpf === cpf)) throw new Error('Já existe uma conta com este CPF.');
+    if (API_ENABLED) await customerApi.register({ name, cpf, email, phone, password }).catch(() => {});
+    const created = {
+      id: Math.max(...users.map((u) => u.id)) + 1,
+      name,
+      email: email.trim().toLowerCase(),
+      cpf,
+      phone,
+      password,
+      permissions: ['customer'],
+      points: 0,
+      createdAt: new Date().toISOString(),
+      addresses: [],
+    };
+    setUsers((list) => [...list, created]);
+    setSessionId(created.id);
+    return strip(created);
   };
 
   const logout = () => {
-    setIsLoggedIn(false);
+    tokenStorage.set(null);
+    setApiUser(null);
+    setSessionId(null);
   };
 
-  const updateProfile = (updatedFields) => {
-    setCurrentUser(prev => ({
-      ...prev,
-      ...updatedFields,
-      firstName: updatedFields.name ? updatedFields.name.split(' ')[0] : prev.firstName
-    }));
+  const updateProfile = (fields) => patchUser(user.id, () => fields);
+
+  const changePassword = (current, next) => {
+    const full = users.find((u) => u.id === user.id);
+    if (full.password !== current) throw new Error('Senha atual incorreta.');
+    patchUser(user.id, () => ({ password: next }));
   };
 
-  const addAddress = (newAddr) => {
-    const id = Date.now();
-    const created = { ...newAddr, id, isDefault: addresses.length === 0 };
-    setAddresses([...addresses, created]);
+  /** Fluxo igual ao do backend: código de 6 dígitos válido por 15 minutos. */
+  const requestRecoveryCode = async (email) => {
+    const found = findByEmail(email);
+    if (!found) throw new Error('Não encontramos uma conta com este e-mail.');
+    if (API_ENABLED) await customerApi.requestRecoveryCode(email).catch(() => {});
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    patchUser(found.id, () => ({ recoveryCode: code, recoveryCodeDate: Date.now() }));
+    return code; // em modo demo devolvemos o código para exibir na tela
   };
 
-  const removeAddress = (id) => {
-    setAddresses(addresses.filter(a => a.id !== id));
+  const resetPassword = async (email, code, password) => {
+    const found = findByEmail(email);
+    if (!found || found.recoveryCode !== code) throw new Error('Código inválido.');
+    if (Date.now() - found.recoveryCodeDate > 15 * 60 * 1000) throw new Error('Código expirado. Solicite um novo.');
+    if (API_ENABLED) await customerApi.changePassword(email, code, password).catch(() => {});
+    patchUser(found.id, () => ({ password, recoveryCode: null, recoveryCodeDate: null }));
   };
 
-  const setDefaultAddress = (id) => {
-    setAddresses(addresses.map(a => ({
-      ...a,
-      isDefault: a.id === id
-    })));
+  // ----- Endereços -----
+  /** Cria ou atualiza um endereço e devolve o id salvo. */
+  const saveAddress = (addr) => {
+    const savedId = addr.id || Date.now();
+    patchUser(user.id, (u) => {
+      let list = u.addresses;
+      if (addr.id) list = list.map((a) => (a.id === addr.id ? { ...a, ...addr } : a));
+      else list = [...list, { ...addr, id: savedId, isDefault: list.length === 0 || addr.isDefault }];
+      if (addr.isDefault || list.length === 1) list = list.map((a) => ({ ...a, isDefault: a.id === savedId }));
+      return { addresses: list };
+    });
+    return savedId;
   };
 
-  const addCard = (newCard) => {
-    const id = Date.now();
-    const created = { ...newCard, id, isDefault: cards.length === 0 };
-    setCards([...cards, created]);
-  };
+  const removeAddress = (id) =>
+    patchUser(user.id, (u) => {
+      let list = u.addresses.filter((a) => a.id !== id);
+      if (list.length && !list.some((a) => a.isDefault)) list = list.map((a, i) => ({ ...a, isDefault: i === 0 }));
+      return { addresses: list };
+    });
 
-  const removeCard = (id) => {
-    setCards(cards.filter(c => c.id !== id));
-  };
+  const setDefaultAddress = (id) =>
+    patchUser(user.id, (u) => ({ addresses: u.addresses.map((a) => ({ ...a, isDefault: a.id === id })) }));
 
-  const setDefaultCard = (id) => {
-    setCards(cards.map(c => ({
-      ...c,
-      isDefault: c.id === id
-    })));
-  };
+  const addPoints = (pts) => patchUser(user.id, (u) => ({ points: (u.points || 0) + pts }));
 
-  const addWalletBalance = (amount) => {
-    setCurrentUser(prev => ({
-      ...prev,
-      walletBalance: prev.walletBalance + Number(amount)
-    }));
-  };
+  const isAdmin = Boolean(user?.permissions?.includes('admin'));
 
   return (
-    <AuthContext.Provider value={{
-      isLoggedIn,
-      currentUser,
-      addresses,
-      cards,
-      coupons,
-      orders,
-      login,
-      logout,
-      updateProfile,
-      addAddress,
-      removeAddress,
-      setDefaultAddress,
-      addCard,
-      removeCard,
-      setDefaultCard,
-      addWalletBalance
-    }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        isAdmin,
+        login,
+        register,
+        logout,
+        updateProfile,
+        changePassword,
+        requestRecoveryCode,
+        resetPassword,
+        saveAddress,
+        removeAddress,
+        setDefaultAddress,
+        addPoints,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );
-};
+}
 
-export const useAuth = () => {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth deve ser utilizado dentro de um AuthProvider');
-  }
-  return context;
-};
-
-export default AuthContext;
+export const useAuth = () => useContext(AuthContext);

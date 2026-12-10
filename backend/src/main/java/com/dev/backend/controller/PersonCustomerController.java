@@ -3,6 +3,7 @@ package com.dev.backend.controller;
 import com.dev.backend.dto.PersonCustomerRequestDTO;
 import com.dev.backend.entity.Person;
 import com.dev.backend.service.PersonCustomerService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -18,7 +19,7 @@ public class PersonCustomerController {
     private final PersonCustomerService personCustomerService;
 
     @PostMapping("/")
-    public Person create(@RequestBody PersonCustomerRequestDTO entity){
+    public Person create(@Valid @RequestBody PersonCustomerRequestDTO entity){
         return personCustomerService.register(entity);
     }
 

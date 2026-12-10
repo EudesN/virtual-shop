@@ -23,7 +23,7 @@ public class PersonCustomerService {
 
     //create
     public Person register(PersonCustomerRequestDTO entity){
-        Person person = new PersonCustomerRequestDTO().converter(entity);
+        Person person = entity.toEntity();
         person.setCreatedDate(LocalDateTime.now());
         Person newEntity = personCustomerRepository.save(person);
         permissionPersonService.linkPersonPermissionCustomer(newEntity);

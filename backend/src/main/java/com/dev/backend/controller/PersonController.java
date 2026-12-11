@@ -1,5 +1,6 @@
 package com.dev.backend.controller;
 
+import com.dev.backend.dto.PersonResponseDTO;
 import com.dev.backend.entity.Person;
 import com.dev.backend.service.PersonService;
 import lombok.RequiredArgsConstructor;
@@ -16,18 +17,18 @@ public class PersonController {
     private final PersonService personService;
 
     @GetMapping("/")
-    public List<Person> findAll(){
-        return personService.findAll();
+    public List<PersonResponseDTO> findAll(){
+        return personService.findAll().stream().map(PersonResponseDTO::from).toList();
     }
 
     @PostMapping("/")
-    public Person create(@RequestBody Person entity){
-        return personService.create(entity);
+    public PersonResponseDTO create(@RequestBody Person entity){
+        return PersonResponseDTO.from(personService.create(entity));
     }
 
     @PutMapping("/")
-    public Person update(@RequestBody Person entity){
-        return personService.update(entity);
+    public PersonResponseDTO update(@RequestBody Person entity){
+        return PersonResponseDTO.from(personService.update(entity));
     }
 
     @DeleteMapping("/{id}")
